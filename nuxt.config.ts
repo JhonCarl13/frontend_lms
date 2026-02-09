@@ -1,23 +1,17 @@
-import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
+// nuxt.config.ts
 export default defineNuxtConfig({
-  //...
-  build: {
-    transpile: ["vuetify"],
-  },
-  modules: [
-    (_options, nuxt) => {
-      nuxt.hooks.hook("vite:extendConfig", (config) => {
-        // @ts-expect-error
-        config.plugins.push(vuetify({ autoImport: true }));
-      });
+  modules: ['vuetify-nuxt-module'],
+  vuetify: {
+    moduleOptions: {
+      /* module specific options */
     },
-    //...
-  ],
-  vite: {
-    vue: {
-      template: {
-        transformAssetUrls,
-      },
-    },
+    vuetifyOptions: {
+      /* vuetify options */
+    }
   },
-});
+  runtimeConfig: {
+    public: {
+      apiBase: 'http://localhost:1337/api' // Strapi URL
+    }
+  }
+})

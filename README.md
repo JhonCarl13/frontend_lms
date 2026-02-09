@@ -1,75 +1,66 @@
-# Nuxt Minimal Starter
+🚀 Mini LMS - Admin Portal
+Isang modernong Learning Management System dashboard na binuo gamit ang Nuxt 3 para sa Frontend at Strapi 5 para sa Headless CMS.
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+🛠️ Tech Stack
+Frontend: Nuxt 3 (Vue.js Framework)
 
-## Setup
+UI Library: Vuetify 3 (Material Design)
 
-Make sure to install dependencies:
+Backend: Strapi 5 Production API
 
-```bash
-# npm
+Database: PostgreSQL
+
+Icons: Material Design Icons (MDI)
+
+📋 System Features
+1. Core Dashboard
+Isang high-level overview ng system health at activities.
+
+Metric Cards: Real-time count ng Total Courses, Total Students, at Active Enrollments.
+
+Recent Activity Log: Listahan ng mga huling ganap sa system (e.g., New Student Profile, Security Sync).
+
+System Status: Database health indicator na direktang konektado sa Strapi 5 API.
+
+2. Curriculum Management
+Dito mo mako-control ang academic offerings ng school.
+
+Course Inventory: Table view ng lahat ng subjects/courses na may Code at Title.
+
+Dynamic Descriptions: Flexible na curriculum summary (supported ang Strapi Rich Text Blocks).
+
+CRUD Operations: Madaling mag-Add, Edit, o Delete ng courses.
+
+3. Authentication & Security
+Admin Portal Access: Secure login page gamit ang Strapi Local Auth.
+
+JWT Protection: Naka-save ang access tokens sa cookies para sa secure na session management.
+
+Role-Based Access: Restricted ang dashboard para sa mga "Authenticated" admins lamang.
+
+⚙️ Quick Start (Developer Guide)
+1. Setup Dependencies
+Siguraduhing naka-install ang mga sumusunod:
+
+Bash
+# Gamit ang npm
 npm install
 
-# pnpm
+# O gamit ang pnpm / yarn
 pnpm install
-
-# yarn
 yarn install
+2. Environment Variables (.env)
+Gumawa ng .env file sa root folder at ilagay ang API base URL ng Strapi niyo:
 
-# bun
-bun install
-```
+Code snippet
+STRAPI_API_URL=http://localhost:1337/api
+3. Run Development Server
+Simulan ang app sa http://localhost:3000:
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+Bash
 npm run dev
+📸 System Previews
+🛡️ Maintenance
+Database Cleanup: Automated pruning ng mga stale enrollment logs tuwing 5 oras.
 
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Security Sync: Regular na refresh ng Strapi permission tokens para sa api-security.
